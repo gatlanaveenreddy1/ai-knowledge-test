@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI TEST</title>
+  <meta name="description" content="Test your existing knowledge across programming, AI, web development, mathematics, and science with personalized quizzes and instant diagnostic feedback.">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Favicon icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="nav-brand-group">
+
+
+        <a href="#home" class="brand-logo" id="nav-brand" aria-label="AI TEST Home">
+          <div class="brand-icon-wrapper">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="brand-name">AI TEST</span>
+        </a>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-view="home">Home</a></li>
+          <li><a href="#playground" class="nav-link" data-view="playground"><i class="fa-solid fa-code"></i> Playground</a></li>
+          <li><a href="#dashboard" class="nav-link" data-view="dashboard">Dashboard</a></li>
+          <li><a href="#roadmap" class="nav-link" data-view="roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Actions: Auth / Profile -->
+      <div class="nav-actions">
+
+        <!-- Sign In Button (Shown when user is guest) -->
+        <button id="nav-login-btn" class="btn btn-secondary btn-sm" aria-label="Sign In" title="Sign In">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span id="nav-login-btn-text">Sign In</span>
+        </button>
+
+        <!-- Profile Pill (Shown when signed in) -->
+        <div class="profile-pill hidden" id="profile-pill-btn" title="View Learner Profile">
+          <div class="profile-avatar" id="nav-profile-avatar">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <span class="profile-name" id="nav-user-name">Alex R.</span>
+          <span class="auth-provider-tag" id="nav-auth-tag" title="Signed In">
+            <i class="fa-solid fa-circle-check"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT WRAPPER ================= -->
+  <main id="app-main-content">
+
+    <!-- ================= VIEW 1: HOME ================= -->
+    <section id="view-home" class="view-section active">
+      <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero-section">
+          <div class="hero-pill">
+            <span><i class="fa-solid fa-wand-magic-sparkles"></i> Pure Assessment Platform — No Fluff</span>
+          </div>
+          <h1 class="hero-title">
+            Test What You Know.<br>
+            <span class="hero-highlight">Discover What You Don't.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Choose your interests, select a topic, and challenge your knowledge with personalized assessments.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="hero-start-btn">
+              <span>Start Assessment</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="hero-explore-btn">
+              <span>Explore Topics</span>
+              <i class="fa-solid fa-compass"></i>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="hero-playground-btn">
+              <i class="fa-solid fa-code icon-orange"></i>
+              <span>HTML Playground</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Core Feature Cards -->
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-bullseye icon-indigo"></i>
+            </div>
+            <h3>1. Choose Your Interest</h3>
+            <p>Select from curated domains spanning software engineering, AI, electronics, mathematics, and science.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-brain icon-purple"></i>
+            </div>
+            <h3>2. Test Your Knowledge</h3>
+            <p>Rigorous, distraction-free multiple choice challenges designed to identify exact gaps in understanding.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-chart-line icon-green"></i>
+            </div>
+            <h3>3. Track Your Progress</h3>
+            <p>Granular mastery scoring, subtopic diagnostics, strength/weakness reports, and historical stats.</p>
+          </div>
+        </div>
+
+        <!-- Future AI Generation Banner (Hero Teaser) -->
+        <div class="ai-feature-banner">
+          <div class="ai-banner-content">
+            <div class="ai-banner-header">
+              <span class="badge badge-soon">COMING SOON</span>
+              <h3><i class="fa-solid fa-robot"></i> AI-Powered Question Generation</h3>
+            </div>
+            <p>
+              Generate fresh, personalized questions based on your interests, target roles, and real-time knowledge level using autonomous AI prompt architectures.
+            </p>
+            <div class="ai-spec-pills">
+              <span class="spec-pill"><i class="fa-solid fa-sliders"></i> Dynamic Difficulty Tuning</span>
+              <span class="spec-pill"><i class="fa-solid fa-bolt"></i> Instant Scenario Synthesizer</span>
+              <span class="spec-pill"><i class="fa-solid fa-shield-halved"></i> Automated Gap Probing</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary opacity-locked" disabled>
+            <span>AI Beta Locked</span>
+            <i class="fa-solid fa-lock"></i>
+          </button>
+        </div>
+
+        <!-- Quick CTA -->
+        <div class="home-cta-wrapper">
+          <button class="btn btn-primary btn-lg" id="home-direct-interests-btn">
+            <span>Browse All Categories & Topics</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+      
+      <!-- ================= FOOTER ================= -->
+      <footer class="app-footer">
+        <div class="container">
+          <div class="footer-content">
+            <div>
+              <div class="brand-logo mb-2">
+                <div class="brand-icon-wrapper footer-brand-logo">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="brand-name">LearnTest</span>
+              </div>
+              <p class="footer-desc-text">
+                A modern, personalized knowledge assessment platform dedicated to testing what you know and discovering what you don't.
+              </p>
+            </div>
+
+            <div class="nav-group-wrapper">
+              <div>
+                <div class="footer-col-title">Navigation</div>
+                <div class="footer-col-links">
+                  <a href="#home" class="footer-nav-link" data-view="home">Home</a>
+                  <a href="#playground" class="footer-nav-link" data-view="playground">Playground</a>
+                  <a href="#dashboard" class="footer-nav-link" data-view="dashboard">Dashboard</a>
+                  <a href="#roadmap" class="footer-nav-link" data-view="roadmap">Roadmap</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="footer-col-title">Platform</div>
+                <div class="footer-col-links">
+                  <span><i class="fa-solid fa-bullseye"></i> Pure Diagnostic Tests</span>
+                  <span><i class="fa-solid fa-shuffle"></i> Non-Repeating Bank</span>
+                  <span><i class="fa-solid fa-chart-line"></i> Real-Time Analytics</span>
+                  <span><i class="fa-solid fa-robot"></i> AI Ready (Upcoming)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 LearnTest. All rights reserved.</span>
+            <span>Built with Modern Educational UX Standards</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================= VIEW 2: INTEREST SELECTION ================= -->
+    <section id="view-interests" class="view-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Step 1 of 3</span>
+          <h2 class="section-title">Choose Your Interest</h2>
+          <p class="section-desc">Select a category below to explore available topics and start your personalized assessment.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar-wrapper">
+          <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" id="category-search-input" class="search-input" placeholder="Search your interest..." autocomplete="off">
+        </div>
+
+        <!-- Category Grid -->
+        <div class="categories-grid" id="categories-grid-container">
+          <!-- Dynamically populated from data.js with Font Awesome icons -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: TOPIC SELECTION ================= -->
+    <section id="view-topics" class="view-section">
+      <div class="container">
+        
+        <!-- Topbar Action -->
+        <div class="view-topbar">
+          <button class="btn btn-sm btn-outline" id="btn-switch-category">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Switch Category</span>
+          </button>
+        </div>
+
+        <div class="section-header text-left mb-8">
+          <h2 class="section-title" id="topics-view-title">Programming Topics</h2>
+          <p class="section-desc" id="topics-view-desc">Select any topic below to configure your knowledge assessment.</p>
+        </div>
+
+        <!-- Topic Search / Filter -->
+        <div class="search-bar-wrapper search-topics-wrapper">
+          <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" id="topic-search-input" class="search-input" placeholder="Search topics (e.g. JavaScript, Python)..." autocomplete="off">
+        </div>
+
+        <!-- Topics Grid Container -->
+        <div class="topics-grid" id="topics-grid-container">
+          <!-- Dynamically rendered -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: ASSESSMENT SETUP ================= -->
+    <section id="view-setup" class="view-section">
+      <div class="container container-narrow">
+        
+        <div class="view-topbar">
+          <button class="btn btn-sm btn-outline" id="setup-back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Topics</span>
+          </button>
+        </div>
+
+        <div class="setup-card-wrapper">
+          <div class="setup-header">
+            <div class="setup-topic-badge" id="setup-topic-badge">
+              <span id="setup-topic-icon"><i class="fa-brands fa-js"></i></span>
+              <span id="setup-topic-name">JavaScript</span>
+            </div>
+            <h2 class="section-title font-3xl mb-2">Assessment Setup</h2>
+            <p class="section-desc font-md">Configure your assessment preferences and start testing.</p>
+          </div>
+
+          <!-- Difficulty Selector -->
+          <div class="form-group">
+            <label class="form-label">Select Difficulty:</label>
+            <div class="pill-selector" id="difficulty-selector">
+              <div class="pill-choice" data-difficulty="Beginner">Beginner</div>
+              <div class="pill-choice active" data-difficulty="Intermediate">Intermediate</div>
+              <div class="pill-choice" data-difficulty="Advanced">Advanced</div>
+            </div>
+          </div>
+
+          <!-- Number of Questions -->
+          <div class="form-group">
+            <label class="form-label">Number of Questions:</label>
+            <div class="pill-selector" id="question-count-selector">
+              <div class="pill-choice" data-count="20">20 Questions</div>
+              <div class="pill-choice active" data-count="30">30 Questions</div>
+              <div class="pill-choice" data-count="50">50 Questions</div>
+            </div>
+          </div>
+
+          <!-- Disabled AI Generation Feature Card -->
+          <div class="setup-ai-teaser">
+            <div>
+              <div class="flex-center-gap-sm mb-1">
+                <span class="font-bold font-sm"><i class="fa-solid fa-robot"></i> AI-Powered Question Generation</span>
+                <span class="badge badge-soon">COMING SOON</span>
+              </div>
+              <div class="font-xs text-muted">
+                Generate fresh, personalized questions based on your interests and knowledge level.
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline opacity-teaser-btn" disabled>Generate</button>
+          </div>
+
+          <!-- Security Notice -->
+          <div class="proctor-security-notice">
+            <span class="font-icon-lg"><i class="fa-solid fa-shield-halved text-primary-theme"></i></span>
+            <div>
+              <strong>Secure Assessment Mode:</strong> Starting this assessment will enter <strong>Full Screen</strong>. Copy, paste, right-click, keyboard shortcuts, and screenshots are restricted to ensure test integrity.
+            </div>
+          </div>
+
+          <!-- Start Action -->
+          <button class="btn btn-primary btn-lg w-full" id="btn-start-test-action">
+            <span>Start Test (Fullscreen)</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: ACTIVE TEST / QUIZ ================= -->
+    <section id="view-quiz" class="view-section">
+      <div class="container quiz-container">
+        
+        <!-- Quiz Topbar -->
+        <div class="quiz-topbar">
+          <div class="quiz-meta-left">
+            <span class="badge badge-primary" id="quiz-badge-topic">JavaScript</span>
+            <span class="quiz-counter" id="quiz-question-counter">Question 1 of 30</span>
+            <div class="proctor-security-badge" id="quiz-proctor-badge">
+              <span class="pulse-dot"></span>
+              <span><i class="fa-solid fa-shield-halved"></i> Proctoring Active</span>
+            </div>
+          </div>
+          <div class="flex-center-gap-md">
+            <div class="quiz-timer" id="quiz-timer-display"><i class="fa-regular fa-clock"></i> <span>00:00</span></div>
+            <button class="btn btn-sm btn-outline" id="btn-quit-quiz" title="Exit assessment">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Progress Bar -->
+        <div class="progress-container">
+          <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="quiz-card proctor-locked" id="quiz-active-card">
+          <span class="quiz-question-tag" id="quiz-subtopic-tag">Variables</span>
+          <h2 class="quiz-question-text" id="quiz-question-prompt">
+            Which keyword is used to declare a constant in JavaScript?
+          </h2>
+
+          <!-- 4 Options -->
+          <div class="options-list proctor-locked" id="quiz-options-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Quiz Action Controls -->
+        <div class="quiz-controls">
+          <div class="quiz-controls-right">
+            <button class="btn btn-skip" id="btn-quiz-skip" title="Skip this question and move to next">
+              <span>Skip</span>
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+            <button class="btn btn-primary" id="btn-quiz-submit" disabled>
+              <span id="btn-submit-label">Submit Answer</span>
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 6: RESULTS PAGE ================= -->
+    <section id="view-results" class="view-section">
+      <div class="container results-wrapper">
+        
+        <!-- Results Hero Card -->
+        <div class="results-hero-card">
+          <div class="results-celebration-icon">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <h2 class="results-celebration-title">Assessment Completed!</h2>
+          <p class="results-subtitle" id="results-topic-subtitle">Here is the breakdown of your JavaScript knowledge test.</p>
+
+          <!-- SVG Radial Score Dial -->
+          <div class="score-meter-box">
+            <svg class="score-svg" viewBox="0 0 160 160">
+              <circle class="score-circle-bg" cx="80" cy="80" r="70"></circle>
+              <circle class="score-circle-progress" id="score-circle-progress" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="score-dial-inner">
+              <span class="score-dial-num" id="results-score-percentage">80%</span>
+              <span class="score-dial-label">Score</span>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="results-stats-grid">
+            <div class="res-stat-card">
+              <div class="res-stat-val" id="res-total-q">10</div>
+              <div class="res-stat-label">Total Questions</div>
+            </div>
+            <div class="res-stat-card correct">
+              <div class="res-stat-val" id="res-correct-q">8</div>
+              <div class="res-stat-label">Correct</div>
+            </div>
+            <div class="res-stat-card incorrect">
+              <div class="res-stat-val" id="res-incorrect-q">1</div>
+              <div class="res-stat-label">Incorrect</div>
+            </div>
+            <div class="res-stat-card skipped">
+              <div class="res-stat-val" id="res-skipped-q">1</div>
+              <div class="res-stat-label">Skipped</div>
+            </div>
+            <div class="res-stat-card">
+              <div class="res-stat-val" id="res-time-taken">02:25</div>
+              <div class="res-stat-label">Time Taken</div>
+            </div>
+          </div>
+
+          <!-- Primary Actions -->
+          <div class="results-actions">
+            <button class="btn btn-primary" id="btn-retake-test">
+              <span>Retake Test</span>
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button class="btn btn-secondary" id="btn-choose-another-topic">
+              <span>Choose Another Topic</span>
+              <i class="fa-solid fa-book-bookmark"></i>
+            </button>
+            <button class="btn btn-outline" id="btn-results-to-dashboard">
+              <span>Back to Dashboard</span>
+              <i class="fa-solid fa-chart-pie"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Performance Breakdown Card -->
+        <div class="performance-breakdown-card">
+          <div class="section-header text-left mb-4">
+            <span class="section-tag">Diagnostic Insights</span>
+            <h3 class="section-title font-2xl mb-1">Your Performance</h3>
+            <p class="section-desc font-sm">Automated topic gap analysis based on your responses.</p>
+          </div>
+
+          <div class="perf-grid">
+            <!-- Strong Topics -->
+            <div class="perf-column">
+              <div class="perf-col-header text-success">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Strong Topics:</span>
+              </div>
+              <div class="perf-tags-list" id="results-strong-topics-list">
+                <span class="perf-tag strong"><i class="fa-solid fa-check"></i> Variables</span>
+                <span class="perf-tag strong"><i class="fa-solid fa-check"></i> Functions</span>
+              </div>
+            </div>
+
+            <!-- Topics to Improve -->
+            <div class="perf-column">
+              <div class="perf-col-header text-warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Topics to Improve:</span>
+              </div>
+              <div class="perf-tags-list" id="results-weak-topics-list">
+                <span class="perf-tag improve"><i class="fa-solid fa-exclamation"></i> Promises</span>
+                <span class="perf-tag improve"><i class="fa-solid fa-exclamation"></i> Async/Await</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Question Review Accordion -->
+        <div class="review-section">
+          <div class="section-header text-left mb-5">
+            <h3 class="section-title font-xl">Question-by-Question Review</h3>
+            <p class="section-desc font-sm">Inspect detailed explanations and answer breakdowns.</p>
+          </div>
+
+          <div id="results-review-container">
+            <!-- Dynamic review items -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 7: DASHBOARD ================= -->
+    <section id="view-dashboard" class="view-section">
+      <div class="container">
+        
+        <!-- Welcome Hero -->
+        <div class="dashboard-hero">
+          <div>
+            <span class="badge badge-primary mb-2">Learner Dashboard</span>
+            <h2 class="section-title font-3xl mb-1">
+              Welcome back, <span id="dash-user-name">Alex</span> 👋
+            </h2>
+            <p class="section-desc font-md">Here is a comprehensive summary of your knowledge assessments and mastery metrics.</p>
+          </div>
+          <button class="btn btn-primary" id="dash-new-test-btn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Assessment</span>
+          </button>
+        </div>
+
+        <!-- Top KPIs -->
+        <div class="dashboard-metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Tests Completed</span>
+              <div class="metric-icon"><i class="fa-solid fa-list-check icon-primary"></i></div>
+            </div>
+            <div class="metric-value" id="dash-tests-completed">6</div>
+            <span class="font-xs text-success">All time verified</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Average Score</span>
+              <div class="metric-icon"><i class="fa-solid fa-bullseye icon-info"></i></div>
+            </div>
+            <div class="metric-value" id="dash-average-score">81%</div>
+            <span class="font-xs text-primary-theme">Overall proficiency</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Best Score</span>
+              <div class="metric-icon"><i class="fa-solid fa-trophy icon-warning"></i></div>
+            </div>
+            <div class="metric-value" id="dash-best-score">100%</div>
+            <span class="font-xs text-success">Top performance</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Questions Answered</span>
+              <div class="metric-icon"><i class="fa-solid fa-circle-question icon-success"></i></div>
+            </div>
+            <div class="metric-value" id="dash-questions-answered">48</div>
+            <span class="font-xs text-muted">Across all categories</span>
+          </div>
+        </div>
+
+        <!-- Analytics Grid (Charts & Topic Breakdown) -->
+        <div class="dash-analytics-grid">
+          <!-- Score Trend Bar Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Recent Assessment Scores (%)</h3>
+              <span class="badge badge-primary">Performance Trend</span>
+            </div>
+            <div class="bar-chart-container" id="dash-bar-chart-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Category Mastery List -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Category Mastery</h3>
+              <span class="font-xs text-muted">Top Domains</span>
+            </div>
+            <div id="dash-category-mastery-list" class="dash-mastery-column">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Assessments Table -->
+        <div class="history-card">
+          <div class="chart-card-header">
+            <h3>Recent Assessments</h3>
+            <button class="btn btn-sm btn-outline" id="dash-view-all-topics-btn">
+              <span>Browse Topics</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="history-list" id="dash-history-list">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 8: ROADMAP ================= -->
+    <section id="view-roadmap" class="view-section">
+      <div class="container">
+        
+        <div class="section-header">
+          <span class="section-tag">Product Vision</span>
+          <h2 class="section-title">What's Coming Next?</h2>
+          <p class="section-desc">We are continuously engineering cutting-edge capabilities to empower learner diagnostics.</p>
+        </div>
+
+        <!-- Roadmap Cards Grid -->
+        <div class="roadmap-grid" id="roadmap-grid-container">
+          <!-- Rendered dynamically from data.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 9: HTML WEBPAGE PLAYGROUND ================= -->
+    <section id="view-playground" class="view-section">
+      <div class="playground-layout-minimal">
+        
+        <!-- Top Toolbar -->
+        <div class="pg-topbar">
+          <div class="pg-topbar-left">
+            <select id="playground-language-select" class="pg-select" title="Programming Language" aria-label="Programming Language">
+              <option value="web">Web</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+              <option value="csharp">C#</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+            </select>
+          </div>
+          <div class="pg-topbar-right">
+            <button class="icon-btn-minimal" id="btn-playground-settings" title="Settings" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+            <button class="icon-btn-minimal" id="btn-playground-download" title="Download Code" aria-label="Download Code"><i class="fa-regular fa-floppy-disk"></i></button>
+            <button class="icon-btn-minimal" id="btn-playground-reset" title="Reset Sandbox" aria-label="Reset Sandbox"><i class="fa-solid fa-rotate-right"></i></button>
+            <button class="icon-btn-minimal" id="btn-playground-fullscreen" title="Fullscreen" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+          </div>
+        </div>
+
+        <!-- Main Split Workspace -->
+        <div class="pg-workspace">
+          
+          <!-- Code Editor Panel (Left) -->
+          <div class="pg-editor-pane">
+            
+            <!-- Editor Tabs -->
+            <div class="pg-editor-tabs">
+              <button class="pg-tab active" id="pg-tab-html" data-lang="html">
+                <i class="fa-brands fa-html5 icon-html5"></i> HTML
+              </button>
+              <button class="pg-tab" id="pg-tab-css" data-lang="css">
+                <i class="fa-brands fa-css3-alt icon-css3"></i> CSS
+              </button>
+              <button class="pg-tab" id="pg-tab-js" data-lang="js">
+                <i class="fa-brands fa-js icon-js"></i> JAVASCRIPT
+              </button>
+            </div>
+
+            <!-- Editor Body (TextArea + Line Numbers) -->
+            <div class="pg-editor-body">
+              <div class="pg-line-numbers">
+                <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+              </div>
+              <textarea 
+                id="playground-code-input" 
+                class="minimalist-textarea"
+                title="Code Editor"
+                aria-label="Code Editor"
+                placeholder="Enter your code here..."
+                spellcheck="false" 
+                autocomplete="off"><!DOCTYPE html>
+<html>
+  <head> </head>
+  <body>
+    Your code goes here
+  </body>
+</html></textarea>
+            </div>
+
+            <!-- Editor Footer -->
+            <div class="pg-editor-footer">
+              <button class="btn btn-primary btn-sm btn-playground-run-minimal" id="btn-playground-run" title="Run Code">
+                <i class="fa-solid fa-play"></i> Run Code
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Sandbox Preview Panel (Right) -->
+          <div class="pg-preview-pane">
+            <iframe 
+              id="playground-preview-frame" 
+              class="playground-iframe-minimal"
+              title="Live HTML Webpage Sandbox"
+              sandbox="allow-scripts allow-modals allow-forms allow-same-origin">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer moved to #view-home section -->
+
+  <!-- Security Toast Notification -->
+  <div class="security-toast" id="security-toast">
+    <span id="security-toast-icon"><i class="fa-solid fa-shield-halved"></i></span>
+    <span id="security-toast-msg">Action blocked by Proctored Assessment mode.</span>
+  </div>
+
+  <!-- Fullscreen Warning Modal Overlay -->
+  <div class="proctor-modal-overlay" id="proctor-fullscreen-modal">
+    <div class="proctor-modal-card">
+      <div class="proctor-modal-icon">
+        <i class="fa-solid fa-triangle-exclamation icon-warning"></i>
+      </div>
+      <h3 id="proctor-modal-title">Fullscreen Required</h3>
+      <p id="proctor-modal-desc">
+        This assessment is conducted in a secure proctored environment. Please return to full screen mode to resume your test.
+      </p>
+      <button class="btn btn-primary btn-lg w-full" id="btn-resume-fullscreen">
+        <span>Return to Full Screen</span>
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Device Restriction Guard (Laptops & Desktops Only) -->
+  <div id="device-restriction-guard">
+    <div class="device-guard-card">
+      <div class="device-guard-icon">
+        <i class="fa-solid fa-laptop-code"></i>
+      </div>
+      <h2 class="device-guard-title">Laptop or Desktop Required</h2>
+      <p class="device-guard-desc">
+        LearnTest is built exclusively for large screen displays and proctored assessment environments. Please open this platform on a <strong>laptop or desktop computer</strong> to access quizzes and diagnostics.
+      </p>
+      <div class="device-guard-meta">
+        <div class="device-guard-meta-row">
+          <span>Target Device</span>
+          <strong>Laptop / PC / Desktop</strong>
+        </div>
+        <div class="device-guard-meta-row">
+          <span>Minimum Display Width</span>
+          <strong>1024px</strong>
+        </div>
+        <div class="device-guard-meta-row">
+          <span>Your Current Screen</span>
+          <strong id="device-guard-current-width">Checking...</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AUTHENTICATION MODAL (GOOGLE SIGN-IN) ================= -->
+  <div class="auth-modal-overlay" id="auth-modal" aria-hidden="true">
+    <div class="auth-modal-card" role="dialog" aria-labelledby="auth-modal-title">
+      <button class="modal-close-btn" id="auth-modal-close-btn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="auth-modal-header">
+        <div class="auth-brand-badge">
+          <div class="brand-icon-wrapper auth-logo-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+        </div>
+        <h2 id="auth-modal-title" class="auth-title">Welcome to LearnTest</h2>
+        <p class="auth-subtitle">Sign in to save your assessment scores and track your topic mastery.</p>
+      </div>
+
+      <!-- Auth Action Form -->
+      <div class="auth-actions-group">
+        <!-- Direct Email Sign-In Form -->
+        <form id="auth-email-form" class="auth-email-form" onsubmit="return false;">
+          <div class="form-group mb-3">
+            <input type="email" id="auth-email-input" class="auth-input" placeholder="name@gmail.com" required autocomplete="email">
+          </div>
+          <button id="btn-email-signin" class="btn btn-primary w-full" type="submit">
+            <span>Sign In to Account</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEARNER PROFILE DRAWER / MODAL ================= -->
+  <div class="profile-modal-overlay" id="profile-modal" aria-hidden="true">
+    <div class="profile-modal-card" role="dialog" aria-labelledby="profile-modal-title">
+      <button class="modal-close-btn" id="profile-modal-close-btn" aria-label="Close profile">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Profile Header -->
+      <div class="profile-modal-hero">
+        <div class="profile-modal-avatar-wrapper">
+          <img id="modal-user-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Avatar" class="profile-modal-avatar-img">
+          <div class="avatar-provider-badge" title="Active Learner">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+        </div>
+        <h3 id="modal-user-name" class="profile-modal-name">Alex Rivera</h3>
+        <p id="modal-user-email" class="profile-modal-email">alex.rivera.dev@gmail.com</p>
+        
+        <div class="profile-badges-row">
+          <span class="badge-status-pill badge-google">
+            <i class="fa-solid fa-circle-check"></i> Active Learner
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="profile-metrics-grid">
+        <div class="profile-metric-box">
+          <span class="profile-metric-value" id="profile-metric-tests">6</span>
+          <span class="profile-metric-label">Assessments</span>
+        </div>
+        <div class="profile-metric-box">
+          <span class="profile-metric-value" id="profile-metric-avg">81%</span>
+          <span class="profile-metric-label">Avg. Score</span>
+        </div>
+        <div class="profile-metric-box">
+          <span class="profile-metric-value" id="profile-metric-streak">4 Days</span>
+          <span class="profile-metric-label">Streak</span>
+        </div>
+      </div>
+
+      <!-- Account Actions -->
+      <div class="profile-modal-actions">
+        <button class="btn btn-secondary w-full" id="btn-profile-to-dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>View Full Analytics</span>
+        </button>
+        <button class="btn btn-danger-outline w-full" id="btn-user-logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
